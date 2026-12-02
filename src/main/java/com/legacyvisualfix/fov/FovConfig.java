@@ -27,7 +27,8 @@ public final class FovConfig {
             "Time to cover 95% of a FOV multiplier change at 20 TPS. 0 restores vanilla smoothing. Restart to apply.");
         if (legacyConfig && transitionMs == 300) {
             transitionMs = DEFAULT_TRANSITION_MS;
-            config.get("fov", "transitionMs", DEFAULT_TRANSITION_MS)
+            config.getCategory("fov")
+                .get("transitionMs")
                 .set(transitionMs);
         }
         if (config.hasChanged() || legacyConfig) config.save();
