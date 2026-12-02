@@ -59,13 +59,15 @@
 | --- | --- |
 | `theme.properties` | `enabled` 总开关；`showText`、`showDetails`、`showLogo` 显示内容；`texture.*` 贴图；`color.*` 颜色；`logo.*`、`bar.*` 布局；`animation.fadeInMs` / `animation.fadeOutMs` 淡入淡出 |
 | `waila-animation.cfg` | Waila 与 WDMla 共用：`enabled` 开关；`durationMs` 过渡时长，默认 150 ms |
-| `fov.cfg` | `enabled` 开关；`transitionMs` 响应时长，默认 300 ms |
+| `fov.cfg` | `enabled` 开关；`transitionMs` 默认为 216 ms，在 20 TPS 下每刻接近目标视野约一半；设为 0 使用原版速率 |
 | `inventory.cfg` | `enabled` 开关；`durationMs` 飞入时长，默认 250 ms；`distance` 飞入距离，0 为自动 |
 | `ui.cfg` | `enabled` 总开关；`hotbar`、`hover`、`carried`、`matching`、`trails` 分别控制快捷栏、悬停、携带、同类浮动和拖尾 |
 | `vajra.cfg` | `enabled` 金刚杵九宫格开关 |
 | `combat.cfg` | `enabled` 总开关；`marker` 命中标记；`durationMs` 时长；`debug` 显示 HP/ABS；`soundMode=auto/always/off`、`soundVolume` 控制可选提示音；`particleMode=auto/always/off`、`particlesPerHit` 控制局部粒子；`modelReaction`、`reactionDegrees`、`reactionDurationMs`、`reactionExcludedEntities` 控制模型反应；`weaponRecoil`、`recoilDegrees`、`recoilDurationMs` 控制第一人称回弹 |
 
 `ui.cfg` 还可调整：`hoverScale` 悬停放大倍数（默认 1.25）、`carriedScale` 拿起物品的放大倍数（默认 1.2）、`hideHoverOverlay` 隐藏有物品槽位的悬停遮罩（默认开启，支持原版及 ModularUI 1/2）、`rotationDegrees` 倾角、`floatAmplitude` 浮动幅度、`responseSpeed` 响应速度、`voltageColors` 电压配色（默认开启）、`maxParticles` / `particleRate` 粒子上限与速率，以及 `excludedScreens` 排除界面的完整类名。
+
+首次升级到 0.2.4 时，旧配置中的 `transitionMs=300` 会自动调整为 `216`，其他时长与开关设置保留。喜欢旧手感的玩家可以在升级后改回 `300`。
 
 升级时，旧配置中默认的 `hoverScale=1.2` 会一次性调整为 `1.25`；自定义倍率保留。设置 `hideHoverOverlay=false` 可恢复原来的悬停遮罩，空槽和幽灵槽的提示保留。
 
